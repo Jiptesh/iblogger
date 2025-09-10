@@ -22,6 +22,8 @@ public class PostDao {
         post.setTitle(rs.getString("title"));
         post.setContent(rs.getString("content"));
         post.setUserId(rs.getLong("user_id"));
+        post.setCreatedAt(rs.getTimestamp("created_at").toLocalDateTime());
+        post.setUpdatedAt(rs.getTimestamp("updated_at").toLocalDateTime());
         return post;
     };
 
